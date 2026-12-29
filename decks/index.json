@@ -1,0 +1,7 @@
+{
+  "schema": "cartesio.deck-index/v1",
+  "decks": [
+    "napoletane.json",
+    "francesi.json"
+  ]
+}
