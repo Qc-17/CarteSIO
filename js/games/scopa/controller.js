@@ -61,12 +61,12 @@ function showRoundScore() {
 function render() {
   elements.playerScore.textContent = String(game.playerScore);
   elements.computerScore.textContent = String(game.computerScore);
-  elements.playerScope.textContent = String(game.scope.player);
-  elements.computerScope.textContent = String(game.scope.computer);
+  elements.playerScope.textContent = String(game.scopeTotal.player);
+  elements.computerScope.textContent = String(game.scopeTotal.computer);
   elements.round.textContent = String(game.round);
   elements.stock.textContent = String(game.stock.length);
-  elements.playerCaptured.textContent = game.captured.player.length + " prese";
-  elements.computerCaptured.textContent = game.captured.computer.length + " prese";
+  elements.playerCaptured.textContent = game.captured.player.length + " carte";
+  elements.computerCaptured.textContent = game.captured.computer.length + " carte";
 
   elements.computerHand.replaceChildren();
   for (const card of game.computerHand) {
@@ -155,25 +155,20 @@ function playPlayerMove(captureIds) {
   resetSelection();
   try {
     playCard(game, "player", cardId, captureIds);
-    afterMove("player");
+    afterMove();
   } catch (error) {
     setStatus(error.message);
     render();
   }
 }
 
-function afterMove(player) {
+function afterMove() {
   render();
-  if (game.finished) return;
+  if (game.finished || game.currentTurn !== "computer") return;
 
-  if (game.currentTurn === "computer") {
-    busy = true;
-    render();
-    window.setTimeout(playComputerMove, 650);
-  } else if (game.lastRoundScore && game.roundHistory.length) {
-    busy = false;
-    render();
-  }
+  busy = true;
+  render();
+  window.setTimeout(playComputerMove, 650);
 }
 
 function playComputerMove() {
@@ -183,7 +178,7 @@ function playComputerMove() {
     const move = chooseComputerMove(game);
     playCard(game, "computer", move.card.id, move.captureIds);
     busy = false;
-    render();
+    afterMove();
   } catch (error) {
     busy = false;
     setStatus("Errore del computer: " + error.message);
