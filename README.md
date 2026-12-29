@@ -2,8 +2,19 @@
 
 **Carte Simulate Interattivamente Online** è una piattaforma pensata per giocare online a diversi giochi di carte.
 
-I giochi sono descritti tramite file **`.linec`**: la home individua automaticamente quelli presenti nella repository e permette di cercarli.
+Il progetto è in fase iniziale: il motore di gioco deve ancora essere sviluppato.
 
-## Stato del progetto
+## Mazzi
 
-Il progetto è in fase iniziale. La raccolta è attualmente vuota e il motore di gioco è ancora da sviluppare.
+La cartella [`decks/`](./decks/) contiene le definizioni JSON dei mazzi disponibili. Attualmente sono inclusi:
+
+- **Carte napoletane**: 40 carte, con immagini JPG ospitate esternamente.
+- **Carte francesi**: 52 carte senza jolly, con immagini SVG ospitate esternamente.
+
+I mazzi descrivono ranghi, semi e riferimenti alle immagini. I valori e la forza delle carte non sono definiti dal mazzo: dipendono dalle regole del singolo gioco.
+
+Per il formato delle definizioni e le fonti delle immagini, consulta [`decks/README.md`](./decks/README.md).
+
+## Giochi
+
+I giochi sono attualmente pensati per essere descritti tramite file **`.linec`**. La home individua automaticamente quelli presenti nella repository e permette di cercarli.
