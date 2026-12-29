@@ -49,6 +49,14 @@
     }
     .brand-name { font-size: 1.15rem; font-weight: 800; letter-spacing: .13em; }
     .brand-sub { margin-top: 2px; color: var(--muted); font-size: .72rem; letter-spacing: .035em; }
+    .main-nav { display: flex; align-items: center; gap: 8px; }
+    .main-nav a {
+      padding: 10px 15px; color: var(--muted); text-decoration: none;
+      border: 1px solid rgba(245,240,223,.2); border-radius: 999px;
+      background: rgba(8,38,28,.2); font-size: .88rem; font-weight: 600;
+      transition: background .18s ease, border-color .18s ease;
+    }
+    .main-nav a:hover { color: var(--cream); border-color: rgba(245,240,223,.48); background: rgba(8,38,28,.42); }
     main { width: min(1050px, calc(100% - 44px)); margin: 0 auto; padding: 76px 0 110px; }
     .intro { text-align: center; margin-bottom: 48px; }
     .eyebrow { color: #d3c69d; font-size: .72rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
@@ -100,6 +108,7 @@
     #search-button:focus-visible, #search-input:focus-visible, .game-card:focus-visible { outline: 3px solid #e2d29f; outline-offset: 3px; }
     @media (max-width: 600px) {
       header { padding: 20px 22px; }
+      .main-nav a { padding: 9px 11px; font-size: .82rem; }
       main { padding-top: 58px; }
       .intro { margin-bottom: 38px; }
       .search-wrap { right: 18px; bottom: 18px; }
@@ -117,6 +126,9 @@
         <div class="brand-sub">Carte Simulate Interattivamente Online</div>
       </div>
     </div>
+    <nav class="main-nav" aria-label="Navigazione principale">
+      <a href="./decks.html">Mazzi</a>
+    </nav>
   </header>
 
   <main>
