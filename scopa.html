@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b24">
+  <meta name="description" content="Gioca a Scopa con le carte napoletane su CarteSIO.">
+  <title>Scopa · CarteSIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="./css/game.css">
+  <link rel="stylesheet" href="./css/scopa.css">
+  <script type="module" src="./js/games/scopa/controller.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./index.html" aria-label="CarteSIO, pagina iniziale">
+      <span class="brand-mark" aria-hidden="true"><i class="bi bi-suit-spade-fill"></i></span>
+      <span><span class="brand-name">CarteSIO</span><span class="brand-sub">Carte Simulate Interattivamente Online</span></span>
+    </a>
+    <nav aria-label="Navigazione principale">
+      <a href="./index.html">Giochi</a>
+      <a href="./decks.html">Mazzi</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="game-heading">
+      <div>
+        <div class="eyebrow">Partita singola · 1 contro 1</div>
+        <h1>Scopa</h1>
+        <p>Gioca le carte, fai le prese e conquista la primiera.</p>
+      </div>
+      <button id="new-game" class="new-game" type="button"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Nuova partita</button>
+    </section>
+
+    <section class="scoreboard" aria-label="Punteggio della partita">
+      <div class="score">
+        <span class="score-label">Tu</span>
+        <strong id="player-score">0</strong>
+        <span class="score-unit">punti · <span id="player-scope">0</span> scope</span>
+      </div>
+      <div class="score-divider" aria-hidden="true">:</div>
+      <div class="score">
+        <span class="score-label">Computer</span>
+        <strong id="computer-score">0</strong>
+        <span class="score-unit">punti · <span id="computer-scope">0</span> scope</span>
+      </div>
+    </section>
+
+    <section class="scopa-board" aria-label="Tavolo di Scopa">
+      <div class="scopa-opponent">
+        <div class="hand-heading"><span>Computer</span><span id="computer-captured">0 prese</span></div>
+        <div id="scopa-computer-hand" class="scopa-computer-hand"></div>
+      </div>
+
+      <div class="scopa-table-wrap">
+        <div class="table-meta">
+          <span>Carte sul tavolo</span>
+          <span>Round <strong id="round-number">1</strong> · Tallone <strong id="stock-count">30</strong></span>
+        </div>
+        <div id="scopa-table" class="scopa-table" aria-label="Carte sul tavolo"></div>
+      </div>
+
+      <div class="capture-controls">
+        <p id="status-message" role="status" aria-live="polite">Preparazione della partita…</p>
+        <div class="capture-buttons">
+          <button id="cancel-selection" class="secondary-action" type="button" hidden>Annulla</button>
+          <button id="confirm-capture" class="confirm-action" type="button" disabled hidden>Conferma presa</button>
+        </div>
+      </div>
+
+      <div class="scopa-player">
+        <div class="hand-heading"><span>La tua mano</span><span id="player-captured">0 prese</span></div>
+        <div id="scopa-player-hand" class="scopa-player-hand"></div>
+      </div>
+    </section>
+
+    <p id="round-details" class="round-details" aria-live="polite"></p>
+    <p class="rules-note">Punteggio: scope, maggioranza di carte, maggioranza di denari, settebello e primiera. La partita si gioca a 11 punti.</p>
+  </main>
+
+  <footer>CarteSIO · Scopa con mazzo napoletano</footer>
+</body>
+</html>
