@@ -32,7 +32,7 @@ export function chooseComputerMove(game, random = Math.random) {
         candidates.push({
           card,
           captureIds: option,
-          score: captureValue(captured) + (clearsTable && !finalMove ? 2.4 : 0) - cardRisk(card) * 0.2
+          score: captureValue([...captured, card]) + (clearsTable && !finalMove ? 2.4 : 0)
         });
       }
     } else {
