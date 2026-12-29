@@ -1,0 +1,41 @@
+{
+  "schema": "cartesio.deck/v1",
+  "id": "francesi",
+  "name": "Carte francesi",
+  "description": "Mazzo francese standard da 52 carte, senza jolly.",
+  "cards": {
+    "ranks": [
+      { "id": "ace", "label": "Asso", "order": 1 },
+      { "id": "2", "label": "2", "order": 2 },
+      { "id": "3", "label": "3", "order": 3 },
+      { "id": "4", "label": "4", "order": 4 },
+      { "id": "5", "label": "5", "order": 5 },
+      { "id": "6", "label": "6", "order": 6 },
+      { "id": "7", "label": "7", "order": 7 },
+      { "id": "8", "label": "8", "order": 8 },
+      { "id": "9", "label": "9", "order": 9 },
+      { "id": "10", "label": "10", "order": 10 },
+      { "id": "jack", "label": "Fante", "order": 11 },
+      { "id": "queen", "label": "Donna", "order": 12 },
+      { "id": "king", "label": "Re", "order": 13 }
+    ],
+    "suits": [
+      { "id": "clubs", "label": "Fiori", "symbol": "♣" },
+      { "id": "diamonds", "label": "Quadri", "symbol": "♦" },
+      { "id": "hearts", "label": "Cuori", "symbol": "♥" },
+      { "id": "spades", "label": "Picche", "symbol": "♠" }
+    ],
+    "idPattern": "{rank}_of_{suit}",
+    "image": {
+      "baseUrl": "https://raw.githubusercontent.com/Webisso/playing-cards/50a3f7be7d6b7248da5f5c56533e1c5414aefb40/svg",
+      "filePattern": "{rank}_of_{suit}.svg",
+      "format": "svg"
+    }
+  },
+  "source": {
+    "name": "Webisso/playing-cards",
+    "url": "https://github.com/Webisso/playing-cards",
+    "imageLicense": "MIT",
+    "licenseDetails": "Le immagini SVG sono distribuite dal progetto Webisso/playing-cards, che dichiara la licenza MIT."
+  }
+}
