@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b24">
+  <meta name="description" content="Esplora visivamente i mazzi di carte di CarteSIO.">
+  <title>Mazzi · CarteSIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="./css/decks.css">
+  <script src="./js/decks.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./index.html" aria-label="CarteSIO, pagina iniziale">
+      <div class="brand-mark" aria-hidden="true"><i class="bi bi-suit-spade-fill"></i></div>
+      <div>
+        <div class="brand-name">CarteSIO</div>
+        <div class="brand-sub">Carte Simulate Interattivamente Online</div>
+      </div>
+    </a>
+    <nav aria-label="Navigazione principale">
+      <a href="./index.html">Giochi</a>
+      <a href="./decks.html" aria-current="page">Mazzi</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="eyebrow">Libreria di CarteSIO</div>
+      <h1>I mazzi</h1>
+      <p>Esplora le carte disponibili e visualizza ogni carta nel dettaglio.</p>
+    </section>
+
+    <section class="controls" aria-label="Filtri del mazzo">
+      <div class="control">
+        <label for="deck-select">Mazzo</label>
+        <select id="deck-select" disabled>
+          <option>Caricamento…</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="card-search">Cerca una carta</label>
+        <input id="card-search" type="search" placeholder="Es. Asso, Cavallo, Re…" autocomplete="off">
+      </div>
+      <div class="control">
+        <label for="suit-select">Seme</label>
+        <select id="suit-select" disabled>
+          <option value="">Tutti i semi</option>
+        </select>
+      </div>
+    </section>
+
+    <section aria-labelledby="deck-title">
+      <div class="deck-summary">
+        <div>
+          <h2 id="deck-title">Caricamento mazzo…</h2>
+          <p id="deck-description">Sto preparando le carte.</p>
+        </div>
+        <span id="card-count" aria-live="polite">—</span>
+      </div>
+      <div id="cards-grid" class="cards-grid" aria-live="polite">
+        <div class="status">Caricamento dei mazzi…</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>CarteSIO · Le immagini delle carte sono caricate dalle rispettive sorgenti esterne.</footer>
+
+  <dialog id="card-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-top">
+      <h2 id="dialog-title">Carta</h2>
+      <button class="dialog-close" id="dialog-close" type="button" aria-label="Chiudi">&times;</button>
+    </div>
+    <div class="dialog-image-wrap" id="dialog-image-wrap"></div>
+    <p class="dialog-caption" id="dialog-caption"></p>
+  </dialog>
+</body>
+</html>
