@@ -1,0 +1,39 @@
+{
+  "schema": "cartesio.deck/v1",
+  "id": "napoletane",
+  "name": "Carte napoletane",
+  "description": "Mazzo tradizionale napoletano da 40 carte.",
+  "cards": {
+    "ranks": [
+      { "id": "1", "label": "Asso", "order": 1 },
+      { "id": "2", "label": "2", "order": 2 },
+      { "id": "3", "label": "3", "order": 3 },
+      { "id": "4", "label": "4", "order": 4 },
+      { "id": "5", "label": "5", "order": 5 },
+      { "id": "6", "label": "6", "order": 6 },
+      { "id": "7", "label": "7", "order": 7 },
+      { "id": "8", "label": "Fante", "order": 8 },
+      { "id": "9", "label": "Cavallo", "order": 9 },
+      { "id": "10", "label": "Re", "order": 10 }
+    ],
+    "suits": [
+      { "id": "b", "label": "Bastoni", "symbol": "♣" },
+      { "id": "c", "label": "Coppe", "symbol": "🏆" },
+      { "id": "d", "label": "Denari", "symbol": "🪙" },
+      { "id": "s", "label": "Spade", "symbol": "⚔" }
+    ],
+    "idPattern": "{rank}{suit}",
+    "image": {
+      "baseUrl": "https://raw.githubusercontent.com/OMerkel/scopa_marco/022c084617dfd3c22041ccc2d94799d64478172d/data/cards/Napoletane",
+      "filePattern": "{rank}{suit}.jpg",
+      "format": "jpg"
+    }
+  },
+  "source": {
+    "name": "OMerkel/scopa_marco",
+    "url": "https://github.com/OMerkel/scopa_marco",
+    "imageLicense": "Public domain",
+    "licenseDetails": "Il README della sorgente dichiara le immagini napoletane di pubblico dominio e le attribuisce alla raccolta Naples deck di Wikimedia Commons.",
+    "attributionUrl": "https://commons.wikimedia.org/wiki/Category:Naples_deck"
+  }
+}
