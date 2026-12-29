@@ -167,7 +167,10 @@
     const searchWrap = document.getElementById("search-wrap");
     const searchInput = document.getElementById("search-input");
     const searchButton = document.getElementById("search-button");
-    let games = [{ name: "Briscola", url: "./briscola.html", internal: true }];
+    let games = [
+      { name: "Briscola", url: "./briscola.html", internal: true, icon: "bi-suit-heart", detail: "Gioca contro il computer" },
+      { name: "Scopa", url: "./scopa.html", internal: true, icon: "bi-suit-diamond", detail: "Gioca contro il computer" }
+    ];
 
     function displayName(path) {
       return path.split("/").pop().replace(/\.linec$/i, "")
@@ -206,12 +209,12 @@
           card.rel = "noopener noreferrer";
         }
         const icon = document.createElement("i");
-        icon.className = game.internal ? "bi bi-suit-heart" : "bi bi-suit-spade";
+        icon.className = "bi " + (game.icon || "bi-suit-spade");
         icon.setAttribute("aria-hidden", "true");
         const title = document.createElement("strong");
         title.textContent = game.name;
         const detail = document.createElement("small");
-        detail.textContent = game.internal ? "Gioca contro il computer" : "File .linec";
+        detail.textContent = game.detail || "File .linec";
         card.append(icon, title, detail);
         gamesContainer.append(card);
       }
@@ -225,7 +228,8 @@
         if (!response.ok) throw new Error("GitHub API: " + response.status);
         const data = await response.json();
         games = [
-          { name: "Briscola", url: "./briscola.html", internal: true },
+          { name: "Briscola", url: "./briscola.html", internal: true, icon: "bi-suit-heart", detail: "Gioca contro il computer" },
+          { name: "Scopa", url: "./scopa.html", internal: true, icon: "bi-suit-diamond", detail: "Gioca contro il computer" },
           ...(data.tree || [])
             .filter(item => item.type === "blob" && item.path.toLowerCase().endsWith(".linec"))
             .map(item => ({
