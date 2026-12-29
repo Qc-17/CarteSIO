@@ -15,6 +15,8 @@ I mazzi descrivono ranghi, semi e riferimenti alle immagini. I valori e la forza
 
 Per il formato delle definizioni e le fonti delle immagini, consulta [`decks/README.md`](./decks/README.md).
 
+La pagina [Mazzi](./decks.html) permette di esplorare visivamente le carte, filtrare per seme e cercare per nome. L'elenco dei mazzi caricati è mantenuto in [`decks/index.json`](./decks/index.json).
+
 ## Giochi
 
 I giochi sono attualmente pensati per essere descritti tramite file **`.linec`**. La home individua automaticamente quelli presenti nella repository e permette di cercarli.
