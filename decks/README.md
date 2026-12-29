@@ -35,3 +35,12 @@ Le URL puntano a revisioni Git specifiche, così un aggiornamento della reposito
 - **Francesi:** immagini SVG di [Webisso/playing-cards](https://github.com/Webisso/playing-cards), distribuite con licenza MIT.
 
 Le immagini non sono copiate nella repository CarteSIO. Le URL esterne richiedono una connessione e la disponibilità dei rispettivi host.
+
+## Catalogo dei mazzi
+
+Il file [`index.json`](./index.json) elenca le definizioni caricate dalla pagina `decks.html`. Per aggiungere un mazzo al visualizzatore:
+
+1. crea una definizione JSON seguendo `cartesio.deck/v1`;
+2. aggiungi il nome del file all'array `decks` in `index.json`.
+
+La pagina genera le carte combinando ranghi e semi, costruisce le URL delle immagini usando `filePattern`, e mostra un segnaposto testuale se un'immagine non è raggiungibile.
