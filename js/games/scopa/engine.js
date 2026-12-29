@@ -125,6 +125,9 @@ function finishRound(game) {
   }
 
   game.round++;
+  game.scope = { player: 0, computer: 0 };
+  game.lastCapturePlayer = null;
+  game.lastPlayer = null;
   game.startingPlayer = otherPlayer(game.startingPlayer);
   game.currentTurn = game.startingPlayer;
   dealHands(game);
@@ -143,6 +146,7 @@ export function createGame(deckDefinition, random = Math.random, targetScore = 1
     computerHand,
     captured: { player: [], computer: [] },
     scope: { player: 0, computer: 0 },
+    scopeTotal: { player: 0, computer: 0 },
     playerScore: 0,
     computerScore: 0,
     targetScore,
@@ -176,6 +180,7 @@ export function playCard(game, player, cardId, selectedCaptureIds = []) {
     throw new Error("Non ci sono carte da prendere con questa carta.");
   }
 
+  let madeScopa = false;
   if (options.length) {
     const capturedIds = new Set(selected);
     const capturedCards = game.table.filter(tableCard => capturedIds.has(tableCard.id));
@@ -186,7 +191,11 @@ export function playCard(game, player, cardId, selectedCaptureIds = []) {
     const finalMove = game.stock.length === 0 &&
       game.playerHand.length === 0 && game.computerHand.length === 0;
 
-    if (game.table.length === 0 && !finalMove) game.scope[player]++;
+    if (game.table.length === 0 && !finalMove) {
+      game.scope[player]++;
+      game.scopeTotal[player]++;
+      madeScopa = true;
+    }
   } else {
     game.table.push(card);
   }
@@ -203,7 +212,7 @@ export function playCard(game, player, cardId, selectedCaptureIds = []) {
   return {
     card,
     captured: options.length > 0,
-    scopa: options.length > 0 && game.table.length === 0,
+    scopa: madeScopa,
     roundCompleted,
     finished: game.finished
   };
