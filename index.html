@@ -167,7 +167,7 @@
     const searchWrap = document.getElementById("search-wrap");
     const searchInput = document.getElementById("search-input");
     const searchButton = document.getElementById("search-button");
-    let games = [];
+    let games = [{ name: "Briscola", url: "./briscola.html", internal: true }];
 
     function displayName(path) {
       return path.split("/").pop().replace(/\.linec$/i, "")
@@ -236,9 +236,8 @@
         ].sort((a, b) => a.name.localeCompare(b.name, "it"));
         renderGames(searchInput.value);
       } catch (error) {
-        countLabel.textContent = "Non disponibile";
-        gamesContainer.innerHTML = '<div class="status">Non riesco a caricare i giochi da GitHub. Riprova più tardi.</div>';
-        console.error(error);
+        renderGames(searchInput.value);
+        console.error("Catalogo .linec non disponibile; i giochi integrati restano accessibili.", error);
       }
     }
 
