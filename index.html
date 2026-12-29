@@ -201,15 +201,17 @@
         const card = document.createElement("a");
         card.className = "game-card";
         card.href = game.url;
-        card.target = "_blank";
-        card.rel = "noopener noreferrer";
+        if (!game.internal) {
+          card.target = "_blank";
+          card.rel = "noopener noreferrer";
+        }
         const icon = document.createElement("i");
-        icon.className = "bi bi-suit-spade";
+        icon.className = game.internal ? "bi bi-suit-heart" : "bi bi-suit-spade";
         icon.setAttribute("aria-hidden", "true");
         const title = document.createElement("strong");
         title.textContent = game.name;
         const detail = document.createElement("small");
-        detail.textContent = "File .linec";
+        detail.textContent = game.internal ? "Gioca contro il computer" : "File .linec";
         card.append(icon, title, detail);
         gamesContainer.append(card);
       }
@@ -222,14 +224,16 @@
         );
         if (!response.ok) throw new Error("GitHub API: " + response.status);
         const data = await response.json();
-        games = (data.tree || [])
-          .filter(item => item.type === "blob" && item.path.toLowerCase().endsWith(".linec"))
-          .map(item => ({
-            path: item.path,
-            name: displayName(item.path),
-            url: `https://github.com/${OWNER}/${REPOSITORY}/blob/${BRANCH}/${item.path.split("/").map(encodeURIComponent).join("/")}`
-          }))
-          .sort((a, b) => a.name.localeCompare(b.name, "it"));
+        games = [
+          { name: "Briscola", url: "./briscola.html", internal: true },
+          ...(data.tree || [])
+            .filter(item => item.type === "blob" && item.path.toLowerCase().endsWith(".linec"))
+            .map(item => ({
+              path: item.path,
+              name: displayName(item.path),
+              url: `https://github.com/${OWNER}/${REPOSITORY}/blob/${BRANCH}/${item.path.split("/").map(encodeURIComponent).join("/")}`
+            }))
+        ].sort((a, b) => a.name.localeCompare(b.name, "it"));
         renderGames(searchInput.value);
       } catch (error) {
         countLabel.textContent = "Non disponibile";
