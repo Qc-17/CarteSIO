@@ -53,7 +53,9 @@ Giocabile contro il computer con le carte napoletane. Include:
 - precedenza obbligatoria alla carta di valore uguale;
 - scope, settebello, denari, maggioranza di carte e primiera;
 - conteggio progressivo fino a 11 punti;
-- scelta delle combinazioni di presa da parte del giocatore.
+- scelta delle combinazioni di presa da parte del giocatore;
+- assegnazione delle carte rimaste sul tavolo a chi ha effettuato l'ultima presa;
+- nessuna scopa assegnata quando l'ultima giocata della partita svuota il tavolo.
 
 L'IA è in un modulo separato e valuta le prese, le carte di primiera, i denari, il settebello e la possibilità di fare scopa.
 
